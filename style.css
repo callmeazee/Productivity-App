@@ -1,7 +1,10 @@
 :root {
-  --primary-color: #1a1a1a;
-  --secondary-color: #f0f0f0;
-  --accent-color: #ff5722;
+  --primary-color: #c7cfb7;
+  --secondary-color:  #557174;
+  --accent-color: #9dad7f;
+  --ternary-color: #f4f1de;
+
+  
 }
 
 * {
@@ -166,12 +169,15 @@ section.allElems {
   height: 100%;
   display: flex;
   margin-top: 2rem;
+  color: var(--accent-color);
 }
 .fullpageTodoContainer .taskList {
   background-color: var(--secondary-color);
   height: 88%;
   width: 30%;
-
+  padding: 2rem;
+  align-items: center;
+  justify-content: center;
   border-radius: 10px;
 }
 .fullpageTodoContainer .allTask {
@@ -185,8 +191,8 @@ section.allElems {
   width: 90%;
   height: 40px;
   margin: 1rem;
-  padding: 1rem;
-  border: 1px solid #000000;
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--primary-color);
   border-radius: 5px;
 }
 .fullpageTodoContainer .taskList textarea {
