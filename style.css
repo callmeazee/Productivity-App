@@ -1,0 +1,210 @@
+:root {
+  --primary-color: #1a1a1a;
+  --secondary-color: #f0f0f0;
+  --accent-color: #ff5722;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  font-family: aeonik, sans-serif;
+  overflow-x: hidden;
+  overflow-x: auto;
+}
+/* @font-face {
+     font-family: aeonik-bold;
+     src: url('./Assets/fonts/AeonikTRIAL-Bold.otf');
+}
+@font-face {
+     font-family: aeonik-regular;
+     src: url('./Assets/fonts/AeonikTRIAL-Regular.otf');
+}
+@font-face {
+     font-family: aeonik-light;
+     src: url('./Assets/fonts/AeonikTRIAL-Light.otf');
+} */
+/* Hide the ugly scrollbar but keep functionality */
+section.allElems::-webkit-scrollbar {
+  display: none;
+}
+section.allElems {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+@font-face {
+  font-family: aeonik;
+  font-weight: bold;
+  src: url("./Assets/fonts/AeonikTRIAL-Bold.otf");
+}
+@font-face {
+  font-family: aeonik;
+  font-weight: normal;
+  src: url("./Assets/fonts/AeonikTRIAL-Regular.otf");
+}
+@font-face {
+  font-family: aeonik;
+  font-weight: lighter;
+  src: url("./Assets/fonts/AeonikTRIAL-Light.otf");
+}
+
+.main {
+  height: 100%;
+  width: 100%;
+  background-color: var(--secondary-color);
+  font-family: aeonik, sans-serif;
+  color: var(--accent-color);
+  position: relative;
+}
+.nav {
+  position: fixed;
+  width: 100%;
+  height: 60px;
+  background-color: var(--accent-color);
+}
+h1 {
+  font-weight: bold;
+}
+
+section.allElems {
+  height: 100vh;
+  width: 100vw;
+  padding: 4rem 1.5rem;
+
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 2rem;
+  align-items: center;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+.elem {
+  background-color: var(--primary-color);
+  position: relative;
+  width: 300px;
+  height: 350px;
+  border-radius: 10px;
+  padding: 1.5rem;
+
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+.elem:hover {
+  transform: scale(1.05) translateY(-10px);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3);
+  z-index: 2; /* Bring to front */
+}
+.elem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.elem h2 {
+  position: absolute;
+  font-weight: lighter;
+  bottom: 5%;
+  right: 5%;
+}
+.elem:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+.elem:active {
+  transform: scale(0.95);
+}
+
+.fullElem {
+  position: fixed; /* Covers the whole screen */
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  z-index: 100;
+  padding: 3rem;
+
+  /* Initial State (Hidden & Small) */
+  display: none;
+
+  transform: scale(0.8); /* Starts at 80% size */
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Active State (Visible & Full Size) */
+.fullElem.active {
+  display: flex; /* Or block */
+  opacity: 1;
+  transform: scale(1); /* Zooms to 100% */
+}
+.backBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background-color: var(--accent-color);
+  color: var(--secondary-color);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.fullElem h3 {
+  font-size: 2rem;
+}
+
+.fullpageTodoContainer {
+  height: 100%;
+  display: flex;
+  margin-top: 2rem;
+}
+.fullpageTodoContainer .taskList {
+  background-color: var(--secondary-color);
+  height: 88%;
+  width: 30%;
+
+  border-radius: 10px;
+}
+.fullpageTodoContainer .allTask {
+  background-color: var(--secondary-color);
+  height: 88%;
+  width: 68%;
+  border-radius: 10px;
+  margin-left: 2.5rem;
+}
+.fullpageTodoContainer .taskList input {
+  width: 90%;
+  height: 40px;
+  margin: 1rem;
+  padding: 1rem;
+  border: 1px solid #000000;
+  border-radius: 5px;
+}
+.fullpageTodoContainer .taskList textarea {
+  width: 90%;
+  height: 200px;
+  margin: 1rem;
+  padding: 1rem;
+  border: 1px solid #000000;
+  border-radius: 5px;
+}
+.fullpageTodoContainer .taskList button {
+  width: 90%;
+  height: 40px;
+  margin: 1rem;
+  padding: 1rem;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--accent-color);
+  color: var(--secondary-color);
+  cursor: pointer;
+}
